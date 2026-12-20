@@ -4,9 +4,14 @@ This is a godot game called WEAVE where you will go through 3 floors in a bullet
 ## How this game was Made
 IT was made with Godot Engine using GDscript. 
 For Pixelart, I used Piskel's online editor.
+
 ## Inspiration and why.
 I was inspired by the undertale bullet hell style combat system and decided to also make the game a bullet-hell.
 This project was made for Hack Club Phantom.
+
+#IMAGES
+
+
 ## Controls
 Controls are WASD.
 
