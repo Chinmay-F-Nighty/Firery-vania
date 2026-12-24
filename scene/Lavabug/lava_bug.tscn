@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bntqjwqbfnouv"]
+
+[ext_resource type="Script" uid="uid://du2mltywxbgt6" path="res://lava_bug.gd" id="1_y8wev"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hae68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
+size = Vector2(20, 16)
+
+[node name="Lava bug" type="CharacterBody2D" unique_id=1721976663]
+script = ExtResource("1_y8wev")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=427409863]
+sprite_frames = SubResource("SpriteFrames_hae68")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765241051]
+shape = SubResource("RectangleShape2D_rgf7s")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1789309586]
