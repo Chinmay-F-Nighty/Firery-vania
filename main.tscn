@@ -338,3 +338,6 @@ position = Vector2(150, 610)
 
 [node name="Marker2D" type="Marker2D" parent="FlyingMonsterSpawn" unique_id=160952328]
 position = Vector2(1100, 200)
+
+[node name="Marker2D2" type="Marker2D" parent="FlyingMonsterSpawn" unique_id=728965827]
+position = Vector2(500, 550)

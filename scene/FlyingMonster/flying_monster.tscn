@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://4f2nvjvsqrx1" path="res://scene/FlyingMonster/flying_monster.gd" id="1_pqh6u"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_pqh6u"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_txp1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pqh6u"]
@@ -10,6 +12,7 @@
 script = ExtResource("1_pqh6u")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=590019116]
+sprite_frames = SubResource("SpriteFrames_pqh6u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=498897096]
 shape = SubResource("RectangleShape2D_txp1y")
