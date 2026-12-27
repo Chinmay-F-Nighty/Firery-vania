@@ -330,3 +330,6 @@ tile_set = SubResource("TileSet_rgf7s")
 
 [node name="Bugspawn" type="Marker2D" parent="Markernodes" unique_id=1872797189]
 position = Vector2(420, 150)
+
+[node name="Marker2D" type="Marker2D" parent="Markernodes" unique_id=350162194]
+position = Vector2(150, 610)

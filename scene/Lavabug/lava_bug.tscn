@@ -7,6 +7,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
 size = Vector2(20, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8wev"]
+
 [node name="Lava bug" type="CharacterBody2D" unique_id=1721976663]
 script = ExtResource("1_y8wev")
 
@@ -17,3 +19,5 @@ sprite_frames = SubResource("SpriteFrames_hae68")
 shape = SubResource("RectangleShape2D_rgf7s")
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1789309586]
+shape = SubResource("RectangleShape2D_y8wev")
+target_position = Vector2(0, 0)
