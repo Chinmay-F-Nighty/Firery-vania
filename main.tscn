@@ -24,7 +24,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hae68"]
-size = Vector2(112.2335, 105.21902)
+size = Vector2(133.27722, 124.23073)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jt5q6"]
+radius = 15.63
 
 [sub_resource type="Environment" id="Environment_rgf7s"]
 background_mode = 3
@@ -264,19 +267,24 @@ collision_layer = 2
 script = ExtResource("1_272bh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=935541322]
-position = Vector2(33, -33)
 scale = Vector2(0.264, 0.264)
 sprite_frames = SubResource("SpriteFrames_rgf7s")
 frame_progress = 0.44581375
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1582621797]
-position = Vector2(32.54628, -32.407425)
 scale = Vector2(0.264, 0.264)
 shape = SubResource("RectangleShape2D_hae68")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1399698314]
-position = Vector2(31.63, -30.175)
 zoom = Vector2(2.81, 2.81)
+
+[node name="Attack" type="Node2D" parent="Player" unique_id=1262467719]
+
+[node name="AttackHitbox" type="ShapeCast2D" parent="Player/Attack" unique_id=753103103]
+scale = Vector2(1.987, 0.97)
+enabled = false
+shape = SubResource("CircleShape2D_jt5q6")
+target_position = Vector2(-0.78704834, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=43964093]
 environment = SubResource("Environment_rgf7s")
