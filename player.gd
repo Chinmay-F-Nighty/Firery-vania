@@ -1,14 +1,48 @@
 extends CharacterBody2D
+var spawn_position: Vector2
+
 @onready var attack_hitbox: ShapeCast2D = $Attack/AttackHitbox
 @onready var attack: Node2D = $Attack
 const SPEED = 150.0
 const JUMP_VELOCITY = -300.0
 var facing_direction = 1
 
+
 const wall_pushback = 150
 var wall_jump_amount = 3
 var wall_slide_speed = 50
 
+var is_dead = false
+var hp: int = 90
+
+func _ready() -> void:
+	spawn_position= global_position + Vector2(50,0)
+
+func take_damage(amount: int) -> void:
+	if is_dead:
+		return
+	hp -= amount
+	if hp <= 0:
+		is_dead = true
+		#Play Dmg ANim
+		tempDeath()
+		await get_tree().create_timer(3).timeout
+		respawn()
+		
+		
+	
+func tempDeath() -> void:
+	hide()
+	$CollisionShape2D.set_deferred("disabled",true)
+	
+func respawn() -> void:
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	show()
+	$CollisionShape2D.set_deferred("disabled",false)
+	hp = 90
+	is_dead = false
+	
 
 func _physics_process(delta: float) -> void:
 	

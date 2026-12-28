@@ -1,23 +1,31 @@
 [gd_scene format=3 uid="uid://bntqjwqbfnouv"]
 
 [ext_resource type="Script" uid="uid://du2mltywxbgt6" path="res://lava_bug.gd" id="1_y8wev"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_hae68"]
+[ext_resource type="Script" uid="uid://db8gthueauw8o" path="res://scene/Lavabug/BugHitbox.gd" id="2_nwldn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
-size = Vector2(20, 16)
+size = Vector2(20, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8wev"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hae68"]
 
 [node name="Lava bug" type="CharacterBody2D" unique_id=1721976663]
 script = ExtResource("1_y8wev")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=427409863]
-sprite_frames = SubResource("SpriteFrames_hae68")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765241051]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_rgf7s")
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1789309586]
+position = Vector2(6.52, 0)
+scale = Vector2(1.25, 0.75)
 shape = SubResource("RectangleShape2D_y8wev")
 target_position = Vector2(0, 0)
+collision_mask = 3
+script = ExtResource("2_nwldn")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=439827214]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=427409863]
+sprite_frames = SubResource("SpriteFrames_hae68")
