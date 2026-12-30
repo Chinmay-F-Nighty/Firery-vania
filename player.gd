@@ -3,6 +3,7 @@ var spawn_position: Vector2
 
 @onready var attack_hitbox: ShapeCast2D = $Attack/AttackHitbox
 @onready var attack: Node2D = $Attack
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 const SPEED = 150.0
 const JUMP_VELOCITY = -300.0
 var facing_direction = 1
@@ -13,6 +14,7 @@ var wall_jump_amount = 3
 var wall_slide_speed = 50
 
 var is_dead = false
+var is_attacking = false
 var hp: int = 90
 
 func _ready() -> void:
@@ -42,10 +44,12 @@ func respawn() -> void:
 	$CollisionShape2D.set_deferred("disabled",false)
 	hp = 90
 	is_dead = false
+	is_attacking = false
 	
 
 func _physics_process(delta: float) -> void:
-	
+	if is_dead:
+		return
 	# Add the gravity.
 	if is_on_floor(): 
 		wall_jump_amount = 3
@@ -83,6 +87,8 @@ func _physics_process(delta: float) -> void:
 
 	Attack()
 	move_and_slide()
+	
+	update_anim(direction)
 
 func Attack() -> void:
 	attack.scale.x = facing_direction 
@@ -99,9 +105,19 @@ func Attack() -> void:
 		attack.rotation_degrees = 0
 		attack.position = Vector2(25 * facing_direction,0)
 		
-	if Input.is_action_just_pressed("Attack"):
-		#PLAY THE ANIM
+	if Input.is_action_just_pressed("Attack") and not is_attacking:
+		is_attacking = true
+		anim.play("AttackAnim.")
 		attack_hitbox.enabled = true
 		await get_tree().create_timer(0.8).timeout
 		attack_hitbox.enabled = false
+		is_attacking = false
 		
+func update_anim(direction: float) -> void:
+	anim.flip_h = (facing_direction < 0)
+	
+	if is_attacking:
+		return
+	else:
+		if direction != 0:
+			anim.play("Default")

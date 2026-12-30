@@ -9,7 +9,7 @@ const JUMP_VELOCITY = -400.0
 @onready var player = get_tree().get_first_node_in_group("Player")
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not player:
 		return
 	var distance = global_position.distance_squared_to(player.global_position)
