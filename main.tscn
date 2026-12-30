@@ -125,6 +125,10 @@ region = Rect2(32, 11, 38, 50)
 atlas = ExtResource("23_ok6jj")
 region = Rect2(32, 11, 38, 50)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnost"]
+atlas = ExtResource("11_0odxb")
+region = Rect2(32, 32, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_rgf7s"]
 animations = [{
 "frames": [{
@@ -200,6 +204,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0n3wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnost")
 }],
 "loop": 0,
 "name": &"UpAttack",

@@ -101,6 +101,10 @@ func Attack() -> void:
 		attack.scale.x = 1
 		attack.rotation_degrees = -90
 		attack.position = Vector2(0,-25)
+	elif Input.is_action_pressed("Up"):
+		if not is_on_floor():
+			anim.play("UpAttack")
+		
 	else:
 		attack.rotation_degrees = 0
 		attack.position = Vector2(25 * facing_direction,0)
