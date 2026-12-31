@@ -31,8 +31,7 @@ func take_damage(amount: int) -> void:
 		await get_tree().create_timer(3).timeout
 		respawn()
 		
-		
-	
+
 func tempDeath() -> void:
 	hide()
 	$CollisionShape2D.set_deferred("disabled",true)
@@ -88,33 +87,46 @@ func _physics_process(delta: float) -> void:
 	Attack()
 	move_and_slide()
 	
+	if is_on_floor() and anim.flip_v:
+		anim.flip_v = false
+		is_attacking = false
+	
 	update_anim(direction)
 
 func Attack() -> void:
 	attack.scale.x = facing_direction 
 	
+	if is_attacking:
+		return
+		
 	if Input.is_action_pressed("down") and not is_on_floor():
 		attack.scale.x = 1
 		attack.rotation_degrees = 90
 		attack.position = Vector2(0,25)
 	elif Input.is_action_pressed("jump") and not is_on_floor():
+		pass
+	elif Input.is_action_pressed("Up"):
 		attack.scale.x = 1
 		attack.rotation_degrees = -90
 		attack.position = Vector2(0,-25)
-	elif Input.is_action_pressed("Up"):
-		if not is_on_floor():
-			anim.play("UpAttack")
-		
 	else:
 		attack.rotation_degrees = 0
 		attack.position = Vector2(25 * facing_direction,0)
 		
 	if Input.is_action_just_pressed("Attack") and not is_attacking:
 		is_attacking = true
-		anim.play("AttackAnim.")
+		if attack.rotation_degrees == -90:
+			anim.play("UpAttack")
+		elif attack.rotation_degrees == 90:
+			anim.flip_v = true
+			anim.play("UpAttack")
+		else:
+			anim.flip_v = false
+			anim.play("AttackAnim.")
 		attack_hitbox.enabled = true
 		await get_tree().create_timer(0.8).timeout
 		attack_hitbox.enabled = false
+		anim.flip_v = false
 		is_attacking = false
 		
 func update_anim(direction: float) -> void:
@@ -123,5 +135,6 @@ func update_anim(direction: float) -> void:
 	if is_attacking:
 		return
 	else:
+		anim.flip_v = false
 		if direction != 0:
 			anim.play("Default")

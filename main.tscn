@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://ds72rrb5jt1bk" path="res://Player_Anim/PlayerANim/Untitled_Artwork-22.png" id="21_4k2k6"]
 [ext_resource type="Texture2D" uid="uid://dhi2sjxibpumk" path="res://Player_Anim/PlayerANim/Untitled_Artwork-23.png" id="22_0rl1p"]
 [ext_resource type="Texture2D" uid="uid://5hkqnl4fdi7j" path="res://Player_Anim/PlayerANim/Untitled_Artwork-24.png" id="23_ok6jj"]
+[ext_resource type="Script" uid="uid://bdjhkwogc1h1p" path="res://attack_hitbox.gd" id="24_qsp4k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hae68"]
 bg_color = Color(0, 0, 0, 1)
@@ -476,6 +477,7 @@ scale = Vector2(1.987, 0.97)
 enabled = false
 shape = SubResource("CircleShape2D_jt5q6")
 target_position = Vector2(-0.78704834, 0)
+script = ExtResource("24_qsp4k")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=43964093]
 environment = SubResource("Environment_rgf7s")

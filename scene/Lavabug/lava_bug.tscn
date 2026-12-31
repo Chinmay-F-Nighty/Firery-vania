@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bntqjwqbfnouv"]
 
-[ext_resource type="Script" uid="uid://du2mltywxbgt6" path="res://lava_bug.gd" id="1_y8wev"]
+[ext_resource type="Script" uid="uid://du2mltywxbgt6" path="res://scene/Lavabug/lava_bug.gd" id="1_y8wev"]
 [ext_resource type="Script" uid="uid://db8gthueauw8o" path="res://scene/Lavabug/BugHitbox.gd" id="2_nwldn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgf7s"]
