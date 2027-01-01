@@ -473,7 +473,7 @@ frame_progress = 1.0
 [node name="Attack" type="Node2D" parent="Player" unique_id=1262467719]
 
 [node name="AttackHitbox" type="ShapeCast2D" parent="Player/Attack" unique_id=753103103]
-scale = Vector2(1.987, 0.97)
+scale = Vector2(1, 0.97)
 enabled = false
 shape = SubResource("CircleShape2D_jt5q6")
 target_position = Vector2(-0.78704834, 0)

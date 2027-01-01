@@ -26,23 +26,30 @@ func _ready() -> void:
 	spawn_position= global_position + Vector2(50,0)
 
 func Knockbackable(push_direction: Vector2, force: float) -> void:
-	print("Knockbacked can_knockback=",can_knockback, "|dir=",push_direction, "|force = ",force)
 	if can_knockback:
-		knockback = push_direction * force
-		velocity = knockback
+		if is_attacking and attack.rotation_degrees == 90:
+			velocity.y= -force	
+	else:
+		velocity.x = sign(push_direction.x) * force
+
 
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
 	hp -= amount
+	flash_red()
+	
 	if hp <= 0:
 		is_dead = true
 		#Play Dmg ANim
 		tempDeath()
 		await get_tree().create_timer(3).timeout
 		respawn()
-		
 
+func flash_red() -> void:
+	$AnimatedSprite2D.modulate = Color.RED
+	await get_tree().create_timer(0.2).timeout
+	$AnimatedSprite2D.modulate = Color.WHITE
 func tempDeath() -> void:
 	hide()
 	$CollisionShape2D.set_deferred("disabled",true)
@@ -136,7 +143,7 @@ func Attack() -> void:
 			anim.play("AttackAnim.")
 		attack_hitbox.trigger = true
 		attack_hitbox.enabled = true
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.35).timeout
 		attack_hitbox.enabled = false
 		anim.flip_v = false
 		is_attacking = false
