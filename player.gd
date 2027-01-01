@@ -4,6 +4,11 @@ var spawn_position: Vector2
 @onready var attack_hitbox: ShapeCast2D = $Attack/AttackHitbox
 @onready var attack: Node2D = $Attack
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+
+var knockback: Vector2 = Vector2.ZERO
+var can_knockback: bool = true
+
 const SPEED = 150.0
 const JUMP_VELOCITY = -300.0
 var facing_direction = 1
@@ -19,6 +24,12 @@ var hp: int = 90
 
 func _ready() -> void:
 	spawn_position= global_position + Vector2(50,0)
+
+func Knockbackable(push_direction: Vector2, force: float) -> void:
+	print("Knockbacked can_knockback=",can_knockback, "|dir=",push_direction, "|force = ",force)
+	if can_knockback:
+		knockback = push_direction * force
+		velocity = knockback
 
 func take_damage(amount: int) -> void:
 	if is_dead:
@@ -83,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x,direction * SPEED,20.0)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+		
 	Attack()
 	move_and_slide()
 	
@@ -123,6 +134,7 @@ func Attack() -> void:
 		else:
 			anim.flip_v = false
 			anim.play("AttackAnim.")
+		attack_hitbox.trigger = true
 		attack_hitbox.enabled = true
 		await get_tree().create_timer(0.8).timeout
 		attack_hitbox.enabled = false
